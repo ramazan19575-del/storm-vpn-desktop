@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+core/
+*.bak*
+*.log
+show.ps1
+install.ps1
+launch.vbs
+Install (run as admin).bat
+TODO.md

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Storm 2.0</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<link rel="stylesheet" href="style.css"></head>
+<body class="off">
+<div class="glow"></div>
+<div class="titlebar"><div class="brand"><img id="brandIcon" src="../assets/icons/night.png"><span>Storm <em>2.0</em></span></div><div class="wbtn pinb" id="pinBtn" title="Поверх всех окон"><svg viewBox="0 0 24 24"><path d="M8.5 3.5h7l-1.2 5.2 3.2 3.3v2.2h-11V12l3.2-3.3z"/><path d="M12 14.2v6.3"/></svg></div><div class="wbtn" data-w="min" data-ic="min"></div><div class="wbtn close" data-w="close" data-ic="x"></div></div>
+
+<main>
+ <!-- ГЛАВНАЯ -->
+ <section id="p-home" class="page active">
+  <div class="hero">
+   <div class="hero-main">
+    <div id="stText" class="st">Не подключено</div>
+    <div id="curNode" class="cur">Сервер не выбран</div>
+   </div>
+   <div class="tchips">
+    <span class="ttime" id="timeChip"><b id="stTime">00:00:00</b></span>
+    <div class="tspeed"><span><i data-ic="down"></i><b id="spDown">0 Б/с</b></span><span><i data-ic="up"></i><b id="spUp">0 Б/с</b></span></div>
+   </div>
+   <button id="bigBtn" class="big-power" data-ic="power"></button>
+   <div id="homeSub" class="hidden" style="display:none!important"></div>
+   <canvas id="spark" class="spark"></canvas>
+  </div>
+  <div id="vpnWarn" class="warn hidden"></div>
+  <button class="ipbig" id="ipBtn" title="Нажмите, чтобы проверить заново"><span class="ipic" id="ipIc"><i data-ic="globe"></i></span><b id="ipTxt">Проверяю IP…</b><small id="ipSub"></small></button>
+  <div class="row-head"><span>Серверы</span><div class="tools">
+   <button id="pingBtn" class="tbtn" title="Проверить скорость отклика серверов"><i data-ic="pulse"></i><span>Пинг</span></button>
+   <button id="refreshBtn" class="tbtn ico" title="Обновить подписки" data-ic="refresh"></button>
+   <button id="addSubBtn" class="tbtn ico acc" title="Добавить подписку" data-ic="plus"></button>
+  </div></div>
+  <div id="servers"></div>
+ </section>
+
+ <!-- ПОДПИСКИ -->
+ <section id="p-subs" class="page">
+  <h2>Подписки</h2>
+  <div id="subCards"></div>
+  <div id="xrayNote" class="note hidden"></div>
+  <button id="addSub2" class="btn-wide"><i data-ic="plus"></i>Добавить подписку</button>
+  <p class="hint center">Ссылка возьмётся из буфера обмена сама</p>
+ </section>
+
+ <!-- ЗАПРЕТ -->
+ <section id="p-zapret" class="page">
+  <h2>Запрет</h2>
+  <div class="zcard" id="zCard">
+   <div class="zh"><div class="zt"><b id="zSt">Выключен</b><small id="zStrat">—</small></div><label class="zsw"><input type="checkbox" id="zOn" class="sw"></label></div>
+   <div class="ztests"><div class="zt1"><i class="dot" id="zdD"></i><span>Discord</span><em id="zmD">—</em></div><div class="zt1"><i class="dot" id="zdY"></i><span>YouTube</span><em id="zmY">—</em></div></div>
+   <div class="sacts"><button id="zTest"><i data-ic="pulse"></i>Проверить</button><button id="zAuto"><i data-ic="star"></i>Автовыбор</button></div>
+   <div class="zprog hidden" id="zProg"></div>
+  </div>
+  <div class="row-head"><span>Способы (ALT)</span></div>
+  <div class="zlist" id="zList"></div>
+  <p class="hint center" id="zDir"></p>
+ </section>
+
+ <!-- СТАТИСТИКА -->
+ <section id="p-stats" class="page">
+  <div class="row-head"><h2>Статистика</h2><button id="resetStats" class="link-inline">Сброс</button></div>
+  <div class="cards">
+   <div class="card"><small>Скачано за сессию</small><b id="sDown">0 Б</b></div><div class="card"><small>Отдано за сессию</small><b id="sUp">0 Б</b></div>
+   <div class="card"><small>Скачано всего</small><b id="tDown">0 Б</b></div><div class="card"><small>Отдано всего</small><b id="tUp">0 Б</b></div>
+   <div class="card"><small>Активных соединений</small><b id="sConns">0</b></div><div class="card"><small>Подключений</small><b id="sSess">0</b></div>
+  </div>
+  <div class="card chart-card"><small>Скорость, последняя минута</small><canvas id="chart" height="110"></canvas></div>
+ </section>
+
+ <!-- МАРШРУТЫ -->
+ <section id="p-routes" class="page">
+  <div class="routes-head"><h2>Маршруты</h2><div class="modes sm"><button data-mode="rules">Обычный</button><button data-mode="global">Всё через VPN</button></div></div>
+  <p class="hint">Добавьте сайт или программу и выберите, как им работать.</p>
+  <div class="add-rule">
+   <div class="site-field"><input id="siteInput" placeholder="instagram.com" spellcheck="false"><button id="sitePaste" class="in-btn" title="Вставить из буфера" data-ic="paste"></button></div>
+   <button class="pill route-t vpn" id="addRoute" data-v="proxy" title="Нажмите, чтобы сменить">VPN</button><button class="pill addbtn" id="addSite" title="Добавить"><i data-ic="plus"></i></button>
+  </div>
+  <button id="pickExe" class="btn-wide ghosty"><i data-ic="app"></i>Добавить программу</button>
+  <div id="rules"></div>
+  <div id="globalNote" class="note hidden">Сейчас включён режим «Всё через VPN» — правила временно не действуют.</div>
+  <label class="set"><span>Российские сайты напрямую<small>.ru, .рф, Яндекс, VK, банки</small></span><input type="checkbox" class="sw" data-set="ruDirect"></label>
+ </section>
+
+ <!-- НАСТРОЙКИ -->
+ <section id="p-settings" class="page">
+  <h2>Настройки</h2>
+  <div class="group">Оформление</div>
+  <div class="panel">
+   <div class="set"><span>Тема</span><div class="seg" data-seg="theme"><button data-v="dark">Тёмная</button><button data-v="light">Светлая</button><button data-v="system">Авто</button></div></div>
+   <div class="set col"><span>Иконка приложения</span><div id="icons" class="icons"></div></div>
+  </div>
+  <div class="group">Система</div>
+  <div class="panel">
+   <label class="set"><span>Работать в трее после закрытия<small>VPN не отключится, если закрыть окно</small></span><input type="checkbox" class="sw" data-set="closeToTray"></label>
+   <label class="set"><span>Запуск вместе с Windows</span><input type="checkbox" class="sw" data-set="autostart"></label>
+   <label class="set"><span>Подключаться при запуске</span><input type="checkbox" class="sw" data-set="autoConnect"></label>
+  </div>
+  <div class="group">Туннель</div>
+  <div class="panel">
+   <div class="set"><span>Пинг<small id="pingHint"></small></span><div class="seg" data-seg="pingMode"><button data-v="real">Реальный</button><button data-v="full">Полный</button></div></div>
+   <div class="set"><span>Способ туннеля<small id="stackHint">Если что-то не грузится — попробуйте другой</small></span><div class="seg" data-seg="stack"><button data-v="mixed">1</button><button data-v="system">2</button><button data-v="gvisor">3</button></div></div>
+   <div class="set" id="openLogs" style="cursor:pointer"><span>Журнал работы<small>Пригодится, если что-то сломалось</small></span><i data-ic="chev" class="chev"></i></div>
+  </div>
+ </section>
+
+ <!-- ЖУРНАЛ -->
+ <section id="p-logs" class="page">
+  <div class="row-head"><h2>Журнал</h2><div class="tools"><button id="copyLogs" class="tbtn"><span>Копировать</span></button><button id="clearLogs" class="tbtn"><span>Очистить</span></button></div></div>
+  <pre id="logBox"></pre>
+ </section>
+</main>
+
+<nav>
+ <button data-p="subs"><i data-ic="layers"></i><span>Подписки</span></button>
+ <button data-p="stats"><i data-ic="chart"></i><span>Статистика</span></button>
+ <div class="fab-slot"><span class="wv"></span><span class="wv"></span><span class="wv"></span><span class="wv"></span><span class="wv"></span><button id="fab" class="fab"><i id="fabIc" data-ic="power"></i></button><span id="fabLabel">Подключить</span></div>
+ <button data-p="routes"><i data-ic="route"></i><span>Маршруты</span></button>
+ <button data-p="settings"><i data-ic="gear"></i><span>Настройки</span></button>
+</nav>
+
+<div id="modal" class="modal hidden"><div class="sheet">
+ <div class="grab"></div>
+ <h3 id="mTitle">Новая подписка</h3>
+ <div id="clipNote" class="note hidden"></div>
+ <div class="field"><textarea id="subUrl" rows="1" placeholder="Ссылка подписки или сервера"></textarea><button id="pasteBtn" class="in-btn" title="Вставить из буфера" data-ic="paste"></button></div>
+ <input id="subName" placeholder="Название — определится само">
+ <div class="qr-row"><button id="qrScreen" class="tbtn"><i data-ic="qr"></i><span>QR с экрана</span></button><button id="qrFile" class="tbtn"><i data-ic="image"></i><span>QR из картинки</span></button></div>
+ <div class="btns"><button id="subCancel" class="btn2">Отмена</button><button id="subSave" class="btn1">Добавить</button></div>
+</div></div>
+<div id="toast"></div>
+<div id="appsModal" class="modal hidden"><div class="sheet apps-sheet"><div class="grab"></div><h3>Выберите программу</h3>
+<input id="appSearch" placeholder="Поиск программы" spellcheck="false"><div id="appList" class="applist"></div>
+<div class="btns"><button id="appBrowse" class="btn2">Указать файл вручную…</button><button id="appClose" class="btn2">Закрыть</button></div></div></div>
+<div id="infoModal" class="modal hidden"><div class="sheet info-sheet"><div class="grab"></div><div id="infoBody"></div>
+<div class="btns"><button id="infoCopy" class="btn2">Скопировать JSON</button><button id="infoClose" class="btn1">Закрыть</button></div></div></div>
+<script src="app.js"></script>
+</body></html>

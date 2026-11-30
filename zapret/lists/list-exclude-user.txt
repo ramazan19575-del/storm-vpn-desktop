@@ -1,0 +1,12 @@
+steampowered.com
+steamcommunity.com
+steamstatic.com
+steamcontent.com
+steamserver.net
+steamusercontent.com
+steamchina.com
+steam-chat.com
+steamgames.com
+valvesoftware.com
+akamaihd.net
+steamcdn-a.akamaihd.net
